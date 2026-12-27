@@ -1,4 +1,4 @@
-# A Beginner's Guide to Git and GutHub
+# A Beginner's Guide to Git and GitHub
 
 *Welcome to the world of collaborative programming! This guide is designed for absolute beginners to help you understand and use Git and GitHub effectively through the command line.*
 
