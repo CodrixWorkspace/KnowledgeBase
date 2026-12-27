@@ -1,0 +1,43 @@
+name: Check articles
+
+# Runs on every pull request, with no path filter: a required check that is
+# skipped would leave the pull request waiting forever.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-articles-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check-articles:
+    name: Check articles
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      # The merge commit and its parents: HEAD^1 is the target branch.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/check-articles/package-lock.json
+
+      - name: Install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: tools/check-articles
+
+      - name: Test the checker
+        run: npm test
+        working-directory: tools/check-articles
+
+      - name: Check changed articles
+        run: node tools/check-articles/cli.js --base HEAD^1
