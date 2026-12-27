@@ -1,0 +1,13 @@
+{
+  "name": "check-articles",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node cli.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "marked": "14.1.2",
+    "yaml": "^2.6.0"
+  }
+}
